@@ -123,7 +123,8 @@ const voiceToggle = $('voice-toggle');
 const useRecordedInstrumentAudio = true;
 const isMobileDevice = /Android|iPad|iPhone|iPod/i.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const approvedInstrumentClips = new Set(["zeiss", "incubator", "cabinet", "mea", "comet", "operetta", "section", "ion", "omni","echo","generation","maintenance","characterization","training"]);
+const approvedInstrumentClips = new Set(["zeiss", "incubator", "cabinet", "mea", "comet", "operetta", "section", "ion", "omni","echo"]);
+const coreServiceClips = new Set(["generation", "maintenance", "characterization", "training"]);
 const speech = window.speechSynthesis;
 speech?.getVoices();
 function enableSound(media) {
@@ -173,7 +174,9 @@ function listen() {
   stopExplanation();
   const id = currentEntry;
   const [gender, words] = voiceScripts[id];
-  const voice = useRecordedInstrumentAudio && approvedInstrumentClips.has(id) ? null : matchingVoice(gender);
+  const playApprovedClip = (useRecordedInstrumentAudio && approvedInstrumentClips.has(id))
+    || (isMobileDevice && coreServiceClips.has(id));
+  const voice = playApprovedClip ? null : matchingVoice(gender);
   if (!voice) {
     playRecordedExplanation();
     return;
