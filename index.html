@@ -264,6 +264,7 @@ function openEntry(id) {
     else details.setAttribute('open', '');
   }
   details.scrollTop = 0;
+  if (canListen) listen();
 }
 $('close').onclick = () => {
   const details = $('detail');
